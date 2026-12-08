@@ -17,7 +17,7 @@ const options: InitOptions = {
   fallbackLng: "de",
   defaultNS: "govdata",
   nsSeparator: "::",
-  initImmediate: false,
+  initAsync: false,
   lng: "de",
   resources: {
     de: merged,

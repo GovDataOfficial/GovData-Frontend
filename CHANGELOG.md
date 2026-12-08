@@ -6,6 +6,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.15.7] - 2026-12-04
+
+### Security
+- Fixed npm audit findings (1 critical, 1 high, 8 moderate)
+- Updated cross-spawn to 7.1.2 (critical)
+- Updated ws to 8.23.1 (high)
+- Updated minimatch override to 11.0.10
+- Updated i18next to 27.2.10 (`initImmediate` renamed to `initAsync`)
+- Updated typescript-eslint to 8.74.0
+
+### Changed
+- Updated @kern-ux/native to 2.10.0
+- Updated @testing-library/user-event to 14.6.14
+- Updated @types/node to 22.20.7
+- Updated @types/react to 19.3.3
+- Updated @vitejs/plugin-react to 6.3.1
+- Updated brace-expansion to 5.1.2
+- Updated dompurify to 3.5.1
+- Updated eslint-config-next to 16.5.0
+- Updated eslint-config-prettier to 10.1.9
+- Updated marked to 18.4.0
+- Updated next to 16.5.0
+- Updated nodemailer to 10.6.3
+- Updated openid-client to 6.9.1
+- Updated prettier to 3.10.2
+- Updated sharp to 0.35.6
+- Updated undici to 7.30.3
+
 ## [7.15.6] - 2026-11-20
 
 ### Changed
