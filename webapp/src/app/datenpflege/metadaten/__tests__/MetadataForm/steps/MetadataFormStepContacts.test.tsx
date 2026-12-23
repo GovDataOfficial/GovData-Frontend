@@ -42,7 +42,7 @@ describe("MetadataFormStepContacts", () => {
     within(group).getByRole("textbox", { name: /e-mail/i });
 
   const getWebsiteFieldIn = (group: HTMLElement) =>
-    within(group).getByRole("textbox", { name: "Webseite (empfohlen)" });
+    within(group).getByRole("textbox", { name: /Webseite\s*\(empfohlen\)/ });
 
   const getAddresseeFieldIn = (group: HTMLElement) =>
     within(group).getByRole("textbox", { name: /adressat/i });

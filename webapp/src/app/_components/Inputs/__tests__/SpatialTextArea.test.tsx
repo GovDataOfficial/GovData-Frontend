@@ -34,7 +34,7 @@ describe("SpatialTextArea", () => {
     render(<SpatialTextArea label="MyText" name="test" recommended />);
 
     const textarea = screen.getByRole("textbox", {
-      name: "MyText (empfohlen)",
+      name: /MyText\s*\(empfohlen\)/,
     });
     expect(textarea).toHaveAttribute("data-recommended");
   });

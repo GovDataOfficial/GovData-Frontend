@@ -25,7 +25,9 @@ describe("InputEmail", () => {
   it("should show input as recommended", () => {
     render(<InputEmail label="MyText" name="test" recommended />);
 
-    const input = screen.getByRole("textbox", { name: "MyText (empfohlen)" });
+    const input = screen.getByRole("textbox", {
+      name: /MyText\s*\(empfohlen\)/,
+    });
     expect(input).toHaveAttribute("data-recommended");
   });
 

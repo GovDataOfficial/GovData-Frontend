@@ -95,7 +95,7 @@ describe("MetadataForm Sticky Navigation", () => {
     });
 
     const button = screen.getByRole("button", {
-      name: "Kontakte Abschnitt aktiv",
+      name: /Kontakte\s*Abschnitt aktiv/,
     });
     expect(button).toHaveAttribute(
       "aria-controls",
@@ -115,7 +115,7 @@ describe("MetadataForm Sticky Navigation", () => {
     });
 
     const button = screen.getByRole("button", {
-      name: "Zusammenfassung Abschnitt aktiv",
+      name: /Zusammenfassung\s*Abschnitt aktiv/,
     });
     expect(button).toHaveAttribute("aria-controls", METADATA_FORM_ID);
   });

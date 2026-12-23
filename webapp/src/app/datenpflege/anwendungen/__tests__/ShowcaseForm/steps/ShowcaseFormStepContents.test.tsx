@@ -41,7 +41,7 @@ describe("ShowcaseFormStepContents", () => {
   const getKeywords = () =>
     screen.getByRole("textbox", { name: /schlagwörter/i });
   const getCategories = () =>
-    screen.getByRole("group", { name: "Kategorien (empfohlen)" });
+    screen.getByRole("group", { name: /Kategorien\s*\(empfohlen\)/ });
   const getPlatforms = () => screen.getByRole("group", { name: "Systeme" });
   const getShowcaseTypes = () =>
     screen.getByRole("group", { name: "Anwendungstypen" });

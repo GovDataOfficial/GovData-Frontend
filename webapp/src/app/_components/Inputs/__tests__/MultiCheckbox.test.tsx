@@ -51,7 +51,7 @@ describe("MultiCheckBox", () => {
       />,
     );
     screen.getByRole("group", {
-      name: /mylegend \(empfohlen\)/i,
+      name: /mylegend\s*\(empfohlen\)/i,
     });
   });
 });

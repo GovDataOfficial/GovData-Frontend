@@ -4,7 +4,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [7.15.9] - 2026-12-23
+
+### Security
+
+- Upgrade `jsdom` from `26.1.0` to `28.1.0`, resolving the vulnerable `parse5` dependency (GHSA-wp8c-jm64-5g84) by pulling in `parse5@8.1.1`.
+- Update `domutils` to `4.1.2` and `dom-serializer` to `3.2.0`, resolving GHSA-67qx-9g9r-35qr and GHSA-42h4-gpjh-8xhf.
+- Update `papaparse` to `5.7.2`, resolving GHSA-2m3w-6mh6-8j3w.
+
+### Changed
+
+- Relax accessible-name assertions in affected tests to tolerate whitespace differences introduced by jsdom 28's computed display handling.
+- Update @vitejs/plugin-react to 6.4.0
+- Update browserslist to 4.30.0
+- Update dompurify to 3.5.2
+- Update i18next to 27.2.16
+- Update marked to 18.4.4
+- Update minimatch to 11.0.22
+- Update nodemailer to 10.6.11
+- Update Node base image to 24.24.0-alpine
 
 ## [7.15.8] - 2026-12-18
 

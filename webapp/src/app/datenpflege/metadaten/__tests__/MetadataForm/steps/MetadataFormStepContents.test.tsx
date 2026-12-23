@@ -51,7 +51,7 @@ describe("MetadataFormStepContents", () => {
       METADATA_FORM_MAX_LENGTH_LONG.toString(),
     );
 
-    screen.getByRole("group", { name: "Kategorien (empfohlen)" });
+    screen.getByRole("group", { name: /Kategorien\s*\(empfohlen\)/ });
     screen.getByRole("group", { name: "Hochwertige Datensatzkategorien" });
 
     const website = screen.getByRole("textbox", {
