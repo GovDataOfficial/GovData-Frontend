@@ -6,6 +6,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.15.8] - 2026-12-18
+
+### Added
+- Sitemap for govdata.de: `sitemap.ts` serves sharded sitemaps under `/sitemap/{id}.xml`, `/sitemap-index` emits the shard index, and the middleware rewrites `/sitemap.xml` to it (Next.js reserves the root URL for its metadata convention)
+- New environment variable `gd_public_base_url` (default `https://www.govdata.de`) used to build absolute URLs for sitemaps and canonical links
+- Dataset detail pages emit a canonical URL, so `?ids=` variants point back to the dataset; no-JS resource links open at most one resource, so the number of distinct `?ids=` URLs per dataset page equals the number of resources instead of growing with every combination
+
+### Changed
+- Explicitly enabled gzip compression (`compress: true`) in the Next.js config
+- Updated @fontsource/noto-sans to 5.3.1
+- Updated @kern-ux/native to 2.10.1
+- Updated @testing-library/user-event to 14.6.15
+- Updated @types/node to 22.20.8
+- Updated @types/react to 19.3.4
+- Updated brace-expansion to 5.1.6
+- Updated eslint-config-prettier to 10.2.0
+- Updated eslint-config-next and next to 16.5.3
+- Updated i18next to 27.2.15
+- Updated marked to 18.4.2
+- Updated minimatch to 11.0.18
+- Updated nodemailer to 10.6.7
+- Updated prettier to 3.10.3
+- Updated sanitize-html to 2.19.0
+- Updated sass to 1.109.0
+- Updated undici to 7.30.5
+
+### Fixed
+- HVD categories on dataset details: unknown or deprecated categories are shown as plain text instead of a filter link and use the same pill styling as links; during a vocabulary outage all HVD category links are kept (the legacy fallback map only holds the six top-level labels)
+
 ## [7.15.7] - 2026-12-04
 
 ### Security

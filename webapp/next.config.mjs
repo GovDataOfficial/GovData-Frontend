@@ -4,6 +4,10 @@
 const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Explicit — Default ist zwar true, aber wir wollen im Deploy zweifelsfrei
+  // sehen dass gzip vom standalone-Server aus kommt (Test-Curl gegen den
+  // review-Cluster liefert aktuell keinen Content-Encoding-Header).
+  compress: true,
   serverExternalPackages: ["pino"],
   // Sass-Deprecation-Handling:
   // - `quietDeps` unterdrückt alle Deprecations aus node_modules (v.a.

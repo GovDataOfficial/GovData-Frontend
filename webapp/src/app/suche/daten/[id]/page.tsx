@@ -22,10 +22,18 @@ export async function generateMetadata(
     ? i18n.t("meta.dynamic.title", { title: data.title })
     : i18n.t("meta.search.title");
 
-  return metaDataGenerator({
-    title,
-    description: markdownToPlainText(data?.notes),
-  });
+  const baseUrl = process.env.gd_public_base_url ?? "https://www.govdata.de";
+
+  return {
+    ...metaDataGenerator({
+      title,
+      description: markdownToPlainText(data?.notes),
+    }),
+    // One canonical per dataset, so ?ids= variants point back to it.
+    alternates: {
+      canonical: `${baseUrl}/suche/daten/${encodeURIComponent(params.id)}`,
+    },
+  };
 }
 
 export default async function DatasetPage(

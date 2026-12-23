@@ -40,4 +40,16 @@ describe("Dataset Page", () => {
 
     expect(metadata).toHaveProperty("description", undefined);
   });
+
+  it("should set the dataset url without query as canonical", async () => {
+    vi.mocked(fetchMetadata).mockResolvedValue(metaDataTestProps);
+
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ id: "test-id" }),
+    } as any);
+
+    expect(metadata.alternates?.canonical).toBe(
+      "https://www.govdata.de/suche/daten/test-id",
+    );
+  });
 });

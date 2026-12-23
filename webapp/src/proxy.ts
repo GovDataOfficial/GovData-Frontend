@@ -7,6 +7,7 @@ import { withAuthorization } from "@/middlewares/withAuthorization";
 import { withHeadersMiddleware } from "@/middlewares/withHeadersMiddleware";
 import { withDataManageFeatureFlagRedirect } from "@/middlewares/withMetadataManageFeatureFlagRedirect";
 import { withRedirectLegacyPaths } from "@/middlewares/withRedirectLegacyPaths";
+import { withSitemapIndexRewrite } from "@/middlewares/withSitemapIndexRewrite";
 
 /*
  * Match all request paths except for the ones starting with:
@@ -22,6 +23,7 @@ export const config = {
 const log = logger("middleware.ts");
 
 const middlewareChain: MiddlewareFactory[] = [
+  withSitemapIndexRewrite,
   withDataManageFeatureFlagRedirect,
   withRedirectLegacyPaths,
   withHeadersMiddleware,

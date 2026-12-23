@@ -23,18 +23,25 @@ export const getTitle = (nameOnlyText = "", formatShort = "") => {
   return nameOnlyText;
 };
 
+/**
+ * Link for the no-JS fallback. At most one resource is open without JS, so
+ * the number of distinct ?ids= URLs per dataset page equals the number of
+ * resources instead of growing with every combination.
+ */
 export const createNoJsLink = (
   searchParams: ReadonlyURLSearchParams,
   id: string,
 ) => {
+  const isOpen = searchParams.has("ids", id);
   const params = new URLSearchParams(searchParams);
 
-  if (params.has("ids", id)) {
-    params.delete("ids", id);
-  } else {
-    params.append("ids", id);
+  params.delete("ids");
+  if (!isOpen) {
+    params.set("ids", id);
   }
-  return `?${params.toString()}`;
+  const query = params.toString();
+
+  return query ? `?${query}` : "?";
 };
 
 export const removeSearchParameters = (
